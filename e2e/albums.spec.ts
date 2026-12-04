@@ -246,6 +246,7 @@ test('sums up the listening durations after a reload', async ({ page }) => {
 
   await expect(page.locator('.listeningDurations .sum')).toHaveText([
     '1:20:00',
+    '0:00:00',
     '1:20:00',
   ])
   await expect(page.getByText('1 Album ohne Spieldauer')).toBeVisible()

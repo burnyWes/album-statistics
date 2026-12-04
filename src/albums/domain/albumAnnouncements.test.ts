@@ -355,11 +355,12 @@ describe('listening duration texts', () => {
     expect(
       listeningDurationsLabel({
         thisMonth: 12015,
+        lastMonth: 18760,
         inTotal: 147753,
         albumsWithoutPlayingTime: 2,
       }),
     ).toBe(
-      'Hördauer diesen Monat 3 Stunden, 20 Minuten, 15 Sekunden, insgesamt 41 Stunden, 2 Minuten, 33 Sekunden.',
+      'Hördauer diesen Monat 3 Stunden, 20 Minuten, 15 Sekunden, letzten Monat 5 Stunden, 12 Minuten, 40 Sekunden, insgesamt 41 Stunden, 2 Minuten, 33 Sekunden.',
     )
   })
 

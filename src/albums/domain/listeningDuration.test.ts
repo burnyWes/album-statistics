@@ -75,6 +75,7 @@ describe('listening durations of all albums', () => {
 
     expect(listeningDurationsOfAll(albums, now)).toEqual({
       thisMonth: 2553 + 1200,
+      lastMonth: 2553,
       inTotal: 5106 + 1200,
       albumsWithoutPlayingTime: 1,
     })
@@ -90,6 +91,7 @@ describe('listening durations of all albums', () => {
   it('is empty without albums', () => {
     expect(listeningDurationsOfAll([], now)).toEqual({
       thisMonth: 0,
+      lastMonth: 0,
       inTotal: 0,
       albumsWithoutPlayingTime: 0,
     })

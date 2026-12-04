@@ -1388,10 +1388,10 @@ describe('AlbumsArea with playing times', () => {
       { ...kindOfBlue, id: 'hits', title: 'Greatest Hits', artist: '' },
     ])
 
-    expect(shownSums()).toEqual(['2:07:39', '4:10:52'])
+    expect(shownSums()).toEqual(['2:07:39', '2:03:13', '4:10:52'])
     expect(
       within(durationsSummary() as HTMLElement).getByText(
-        'Hördauer diesen Monat 2 Stunden, 7 Minuten, 39 Sekunden, insgesamt 4 Stunden, 10 Minuten, 52 Sekunden.',
+        'Hördauer diesen Monat 2 Stunden, 7 Minuten, 39 Sekunden, letzten Monat 2 Stunden, 3 Minuten, 13 Sekunden, insgesamt 4 Stunden, 10 Minuten, 52 Sekunden.',
       ),
     ).toHaveClass('visuallyHidden')
     expect(hintWithoutPlayingTime()).toHaveTextContent(
@@ -1408,18 +1408,18 @@ describe('AlbumsArea with playing times', () => {
   it('shows zero sums when no album has a playing time', () => {
     renderArea([listenedKindOfBlue, theWall])
 
-    expect(shownSums()).toEqual(['0:00:00', '0:00:00'])
+    expect(shownSums()).toEqual(['0:00:00', '0:00:00', '0:00:00'])
     expect(hintWithoutPlayingTime()).toHaveTextContent(
       '2 Alben ohne Spieldauer',
     )
   })
 
-  it('raises both sums by the playing time after a listening', async () => {
+  it('raises this month and total by the playing time after a listening', async () => {
     renderArea([kindOfBlueListenedFourTimes, theWallTimed])
 
     await userEvent.click(listenedButton('Kind of Blue, Miles Davis'))
 
-    expect(shownSums()).toEqual(['2:50:12', '4:53:25'])
+    expect(shownSums()).toEqual(['2:50:12', '2:03:13', '4:53:25'])
   })
 
   it('has no accessibility violations on the list with sums and hint', async () => {

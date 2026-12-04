@@ -5,6 +5,7 @@ import {
 import { clockDuration } from '../domain/duration'
 import type { ListeningDurations } from '../domain/listeningDuration'
 import { CalendarIcon } from './CalendarIcon'
+import { LastMonthIcon } from './LastMonthIcon'
 import { RecordIcon } from './RecordIcon'
 
 export function ListeningDurationsSummary({
@@ -18,6 +19,8 @@ export function ListeningDurationsSummary({
         <span aria-hidden="true" className="albumStats">
           <CalendarIcon />
           <span className="sum">{clockDuration(durations.thisMonth)}</span>
+          <LastMonthIcon />
+          <span className="sum">{clockDuration(durations.lastMonth)}</span>
           <RecordIcon />
           <span className="sum">{clockDuration(durations.inTotal)}</span>
         </span>

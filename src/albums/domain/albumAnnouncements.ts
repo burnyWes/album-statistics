@@ -100,7 +100,7 @@ export function albumRowLabel(album: Album, now: Date): string {
 }
 
 export function listeningDurationsLabel(durations: ListeningDurations): string {
-  return `Hördauer diesen Monat ${spokenDuration(durations.thisMonth)}, insgesamt ${spokenDuration(durations.inTotal)}.`
+  return `Hördauer diesen Monat ${spokenDuration(durations.thisMonth)}, letzten Monat ${spokenDuration(durations.lastMonth)}, insgesamt ${spokenDuration(durations.inTotal)}.`
 }
 
 export function albumsWithoutPlayingTimeHint(count: number): string {

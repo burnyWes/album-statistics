@@ -303,12 +303,12 @@ Vorlesetext der Zeile nennt ihn.
 
 **Manuelle Verifikation**:
 
-- [ ] Auf dem Handy (ca. 360 px) ist das „-1“ im Icon in Listenzeile und Detailseite
+- [x] Auf dem Handy (ca. 360 px) ist das „-1“ im Icon in Listenzeile und Detailseite
   erkennbar. Das gilt auch mit invertierten Farben.
-- [ ] Eine Zeile mit großen Werten (z. B.
+- [x] Eine Zeile mit großen Werten (z. B.
   `📅 12 × 14:11:00  📅₋₁ 30 × 35:27:30  ◎ 140 × 165:30:20`) bricht sauber zwischen
   den Werten um.
-- [ ] TalkBack liest die Listenzeile mit „letzten Monat …“ vor.
+- [x] TalkBack liest die Listenzeile mit „letzten Monat …“ vor.
 
 ### Phase 2: Letzter Monat in der Summenzeile
 
@@ -319,25 +319,25 @@ zwischen Monat und gesamt.
 
 **Aufgaben**:
 
-- [ ] `src/albums/domain/listeningDuration.test.ts` zuerst, dann
+- [x] `src/albums/domain/listeningDuration.test.ts` zuerst, dann
   `ListeningDurations` und `listeningDurationsOfAll` um `lastMonth` ergänzen. Die
   Felder stehen in der Reihenfolge `thisMonth`, `lastMonth`, `inTotal`,
   `albumsWithoutPlayingTime`.
   - `adds up the albums with playing time and counts those without`: `lastMonth: 2553`
     (nur `kindOfBlue(2553, [november, october])` hat einen Hörvorgang im Oktober).
   - `is empty without albums`: `lastMonth: 0`.
-- [ ] `src/albums/domain/albumAnnouncements.test.ts` zuerst, dann
+- [x] `src/albums/domain/albumAnnouncements.test.ts` zuerst, dann
   `listeningDurationsLabel`:
   - Eingabe: `{ thisMonth: 12015, lastMonth: 18760, inTotal: 147753, … }`. Die übrigen
     Werte bleiben wie im bestehenden Test.
   - Erwartet: `'Hördauer diesen Monat 3 Stunden, 20 Minuten, 15 Sekunden, letzten Monat 5 Stunden, 12 Minuten, 40 Sekunden, insgesamt 41 Stunden, 2 Minuten, 33 Sekunden.'`
-- [ ] `src/albums/ui/ListeningDurationsSummary.tsx`: Zwischen Monat und `RecordIcon`
+- [x] `src/albums/ui/ListeningDurationsSummary.tsx`: Zwischen Monat und `RecordIcon`
   einfügen:
   ```tsx
   <LastMonthIcon />
   <span className="sum">{clockDuration(durations.lastMonth)}</span>
   ```
-- [ ] `src/albums/ui/AlbumsArea.test.tsx` anpassen (zuerst die Tests):
+- [x] `src/albums/ui/AlbumsArea.test.tsx` anpassen (zuerst die Tests):
   - `sums up the listening durations and names albums without playing time`:
     - `shownSums()`: `['2:07:39', '2:03:13', '4:10:52']` (2553 + 4840 = 7393 Sekunden)
     - Vorlesetext: `'Hördauer diesen Monat 2 Stunden, 7 Minuten, 39 Sekunden, letzten Monat 2 Stunden, 3 Minuten, 13 Sekunden, insgesamt 4 Stunden, 10 Minuten, 52 Sekunden.'`
@@ -348,17 +348,17 @@ zwischen Monat und gesamt.
     `['2:50:12', '2:03:13', '4:53:25']`.
   - `has no accessibility violations on the list with sums and hint` läuft weiter ohne
     Befund.
-- [ ] `e2e/albums.spec.ts` (`sums up the listening durations after a reload`): Die
+- [x] `e2e/albums.spec.ts` (`sums up the listening durations after a reload`): Die
   Summen werden zu `['1:20:00', '0:00:00', '1:20:00']`. Beide Hörvorgänge liegen im
   laufenden Monat.
 
 **Automatisierte Verifikation**:
 
-- [ ] `npm run test` läuft grün, darunter `listeningDuration.test.ts`,
+- [x] `npm run test` läuft grün, darunter `listeningDuration.test.ts`,
   `albumAnnouncements.test.ts` und `AlbumsArea.test.tsx`.
-- [ ] `npm run lint` läuft durch.
-- [ ] `npm run build` läuft durch.
-- [ ] `npx playwright test` läuft komplett grün.
+- [x] `npm run lint` läuft durch.
+- [x] `npm run build` läuft durch.
+- [x] `npx playwright test` läuft komplett grün.
 
 **Manuelle Verifikation**:
 

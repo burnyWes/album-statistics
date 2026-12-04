@@ -29,6 +29,7 @@ export function listeningDurationInTotal(album: Album): number | null {
 
 export type ListeningDurations = {
   thisMonth: number
+  lastMonth: number
   inTotal: number
   albumsWithoutPlayingTime: number
 }
@@ -40,10 +41,11 @@ export function listeningDurationsOfAll(
   return albums.reduce<ListeningDurations>(
     (sum, album) => ({
       thisMonth: sum.thisMonth + (listeningDurationThisMonth(album, now) ?? 0),
+      lastMonth: sum.lastMonth + (listeningDurationLastMonth(album, now) ?? 0),
       inTotal: sum.inTotal + (listeningDurationInTotal(album) ?? 0),
       albumsWithoutPlayingTime:
         sum.albumsWithoutPlayingTime + (album.playingTime === null ? 1 : 0),
     }),
-    { thisMonth: 0, inTotal: 0, albumsWithoutPlayingTime: 0 },
+    { thisMonth: 0, lastMonth: 0, inTotal: 0, albumsWithoutPlayingTime: 0 },
   )
 }
