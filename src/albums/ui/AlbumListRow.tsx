@@ -4,14 +4,20 @@ import {
   albumRowLabel,
   listenedButtonLabel,
 } from '../domain/albumAnnouncements'
-import { listeningsInTotal, listeningsThisMonth } from '../domain/listening'
+import {
+  listeningsInTotal,
+  listeningsLastMonth,
+  listeningsThisMonth,
+} from '../domain/listening'
 import {
   listeningDurationInTotal,
+  listeningDurationLastMonth,
   listeningDurationThisMonth,
 } from '../domain/listeningDuration'
 import { AlbumCoverThumbnail } from './AlbumCover'
 import { SpeakerIcon } from './SpeakerIcon'
 import { CalendarIcon } from './CalendarIcon'
+import { LastMonthIcon } from './LastMonthIcon'
 import { ListeningCount } from './ListeningCount'
 import { RecordIcon } from './RecordIcon'
 
@@ -61,6 +67,11 @@ export function AlbumListRow({
               <ListeningCount
                 count={listeningsThisMonth(album, now)}
                 duration={listeningDurationThisMonth(album, now)}
+              />
+              <LastMonthIcon />
+              <ListeningCount
+                count={listeningsLastMonth(album, now)}
+                duration={listeningDurationLastMonth(album, now)}
               />
               <RecordIcon />
               <ListeningCount

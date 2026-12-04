@@ -473,7 +473,7 @@ describe('AlbumsArea', () => {
     )
   })
 
-  it('shows this month and total in the row', () => {
+  it('shows this month, last month and total in the row', () => {
     renderArea([
       {
         ...kindOfBlue,
@@ -483,10 +483,10 @@ describe('AlbumsArea', () => {
 
     const row = albumButton('Kind of Blue, Miles Davis')
     expect(row).toHaveAccessibleName(
-      'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, insgesamt 2 Mal gehört.',
+      'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, letzten Monat 1 Mal, insgesamt 2 Mal gehört.',
     )
     expect(within(row).getByText('Kind of Blue, Miles Davis')).toBeVisible()
-    expect(row.querySelector('.albumStats')?.textContent).toBe('12')
+    expect(row.querySelector('.albumStats')?.textContent).toBe('112')
   })
 
   it('takes back the last listening', async () => {
@@ -534,7 +534,7 @@ describe('AlbumsArea', () => {
     renderArea([], albumsClient)
 
     expect(albumButton('Kind of Blue, Miles Davis')).toHaveAccessibleName(
-      'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, insgesamt 1 Mal gehört.',
+      'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, letzten Monat 0 Mal, insgesamt 1 Mal gehört.',
     )
   })
 
@@ -908,7 +908,7 @@ describe('AlbumsArea', () => {
 
     const row = albumButton('Kind of Blue, Miles Davis')
     expect(row).toHaveAccessibleName(
-      'Kind of Blue, Miles Davis. Diesen Monat 0 Mal, insgesamt 0 Mal gehört.',
+      'Kind of Blue, Miles Davis. Diesen Monat 0 Mal, letzten Monat 0 Mal, insgesamt 0 Mal gehört.',
     )
     expect(row.querySelector('img')).toHaveAttribute('src', TEST_COVER)
     expect(row.querySelector('img')).toHaveAttribute('alt', '')
@@ -1294,9 +1294,13 @@ describe('AlbumsArea with playing times', () => {
     renderArea([kindOfBlueListenedFourTimes])
 
     const row = albumButton('Kind of Blue, Miles Davis')
-    expect(listeningCounts(row)).toEqual(['3 × 2:07:39', '4 × 2:50:12'])
+    expect(listeningCounts(row)).toEqual([
+      '3 × 2:07:39',
+      '1 × 0:42:33',
+      '4 × 2:50:12',
+    ])
     expect(row).toHaveAccessibleName(
-      'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, 2 Stunden, 7 Minuten, 39 Sekunden. Insgesamt 4 Mal, 2 Stunden, 50 Minuten, 12 Sekunden.',
+      'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, 2 Stunden, 7 Minuten, 39 Sekunden. Letzten Monat 1 Mal, 42 Minuten, 33 Sekunden. Insgesamt 4 Mal, 2 Stunden, 50 Minuten, 12 Sekunden.',
     )
   })
 
@@ -1307,10 +1311,11 @@ describe('AlbumsArea with playing times', () => {
 
     const stats = document.querySelector('.albumDetailStats')!
     expect(
-      [...stats.querySelectorAll('p')].slice(0, 3).map(visibleText),
+      [...stats.querySelectorAll('p')].slice(0, 4).map(visibleText),
     ).toEqual([
       'Spieldauer 0:42:33',
       'Diesen Monat 3 × 2:07:39',
+      'Letzten Monat 1 × 0:42:33',
       'Insgesamt 4 × 2:50:12',
     ])
     expect(
@@ -1327,11 +1332,20 @@ describe('AlbumsArea with playing times', () => {
 
     expect(listeningCounts(albumButton('Kind of Blue, Miles Davis'))).toEqual([
       '4 × 2:50:12',
+      '1 × 0:42:33',
       '5 × 3:32:45',
     ])
     expect(announcements).toEqual([
       'Kind of Blue, Miles Davis gehört. Diesen Monat 4, insgesamt 5.',
     ])
+  })
+
+  it('shows last month without playing time on the details', async () => {
+    renderArea([listenedOnThursdayAndInOctober])
+
+    await openAlbum('Kind of Blue, Miles Davis')
+
+    expect(screen.getByText('Letzten Monat 1')).toBeInTheDocument()
   })
 
   it('has no accessibility violations on the list with listening durations', async () => {

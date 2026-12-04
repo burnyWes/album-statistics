@@ -206,7 +206,7 @@ Vorlesetext der Zeile nennt ihn.
 
 **Aufgaben**:
 
-- [ ] `src/albums/domain/listening.test.ts` zuerst (fehlschlagend), dann `listening.ts`:
+- [x] `src/albums/domain/listening.test.ts` zuerst (fehlschlagend), dann `listening.ts`:
   ```ts
   function monthBefore(now: Date): Date {
     return new Date(now.getFullYear(), now.getMonth() - 1, 1)
@@ -227,13 +227,13 @@ Vorlesetext der Zeile nennt ihn.
     `new Date(2026, 11, 31, 23, 59)`. Nicht gezählt werden `new Date(2025, 11, 15)`
     und `new Date(2027, 0, 1)`. Ergebnis: 1.
   - Ohne Hörvorgänge ist das Ergebnis 0.
-- [ ] `src/albums/domain/listeningDuration.test.ts` zuerst, dann
+- [x] `src/albums/domain/listeningDuration.test.ts` zuerst, dann
   `listeningDurationLastMonth(album, now)` als
   `timesPlayingTime(album, listeningsLastMonth(album, now))`:
   - `listenedFourTimes` mit 2553 Sekunden ergibt 2553.
   - Ohne Spieldauer ergibt sich `null`.
   - Mit Spieldauer, aber ohne Hörvorgänge, ergibt sich 0.
-- [ ] `src/albums/domain/albumAnnouncements.test.ts` zuerst, dann `albumRowLabel`.
+- [x] `src/albums/domain/albumAnnouncements.test.ts` zuerst, dann `albumRowLabel`.
   Mit `kindOfBlueListenedSince(3, 11)` liegen die 11 früheren Hörvorgänge am
   3.10.2026, also im letzten Monat:
   - ohne Spieldauer: `'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, letzten Monat 11 Mal, insgesamt 14 Mal gehört.'`
@@ -244,9 +244,9 @@ Vorlesetext der Zeile nennt ihn.
     sind daher gemeinsam `null` oder nicht. Die Prüfung dient nur der Typverengung.
   - Die Tests für `listenedAnnouncement`, `listeningTakenBackAnnouncement` und
     `listeningDeletedAnnouncement` bleiben unverändert grün.
-- [ ] `src/albums/ui/LastMonthIcon.tsx` anlegen: Kopie von `CalendarIcon.tsx` mit den
+- [x] `src/albums/ui/LastMonthIcon.tsx` anlegen: Kopie von `CalendarIcon.tsx` mit den
   zusätzlichen Pfaden `<path d="M7 16h4" />` und `<path d="M14 15l2-2v6" />`.
-- [ ] `src/albums/ui/AlbumListRow.tsx`: In `.albumStats` zwischen dem Monat und
+- [x] `src/albums/ui/AlbumListRow.tsx`: In `.albumStats` zwischen dem Monat und
   `RecordIcon` einfügen:
   ```tsx
   <LastMonthIcon />
@@ -255,7 +255,7 @@ Vorlesetext der Zeile nennt ihn.
     duration={listeningDurationLastMonth(album, now)}
   />
   ```
-- [ ] `src/albums/ui/AlbumDetailPage.tsx`: Zwischen „Diesen Monat“ und „Insgesamt“
+- [x] `src/albums/ui/AlbumDetailPage.tsx`: Zwischen „Diesen Monat“ und „Insgesamt“
   einfügen:
   ```tsx
   <p>
@@ -267,7 +267,7 @@ Vorlesetext der Zeile nennt ihn.
     />
   </p>
   ```
-- [ ] `src/albums/ui/AlbumsArea.test.tsx` anpassen und erweitern (zuerst die Tests):
+- [x] `src/albums/ui/AlbumsArea.test.tsx` anpassen und erweitern (zuerst die Tests):
   - `shows this month and total in the row` wird umbenannt in
     `shows this month, last month and total in the row`.
     - Name: `'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, letzten Monat 1 Mal, insgesamt 2 Mal gehört.'`
@@ -287,17 +287,17 @@ Vorlesetext der Zeile nennt ihn.
     `'Letzten Monat 1'`.
   - Die vorhandenen `accessibilityViolations`-Prüfungen für Liste und Detailseite
     laufen weiter ohne Befund.
-- [ ] `src/App.test.tsx:374`: Der erwartete Name wird zu
+- [x] `src/App.test.tsx:374`: Der erwartete Name wird zu
   `'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, letzten Monat 0 Mal, insgesamt 1 Mal gehört.'`.
 
 **Automatisierte Verifikation**:
 
-- [ ] `npm run test` läuft grün, darunter `listening.test.ts`,
+- [x] `npm run test` läuft grün, darunter `listening.test.ts`,
   `listeningDuration.test.ts`, `albumAnnouncements.test.ts`, `AlbumsArea.test.tsx`
   und `App.test.tsx`.
-- [ ] `npm run lint` läuft durch.
-- [ ] `npm run build` läuft durch (`tsc -b` einschließlich `e2e/`).
-- [ ] `npx playwright test` läuft grün. Die Abfragen per Präfix
+- [x] `npm run lint` läuft durch.
+- [x] `npm run build` läuft durch (`tsc -b` einschließlich `e2e/`).
+- [x] `npx playwright test` läuft grün. Die Abfragen per Präfix
   `"<Name>. Diesen Monat"` in `e2e/albums.spec.ts:11` und `e2e/backup.spec.ts:83`
   greifen weiter.
 

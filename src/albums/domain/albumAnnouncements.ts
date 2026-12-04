@@ -8,10 +8,15 @@ import {
 } from './album'
 import type { AlbumsMerge } from './albumMerge'
 import type { AlbumOrder } from './albumOrder'
-import { listeningsInTotal, listeningsThisMonth } from './listening'
+import {
+  listeningsInTotal,
+  listeningsLastMonth,
+  listeningsThisMonth,
+} from './listening'
 import { spokenDuration } from './duration'
 import {
   listeningDurationInTotal,
+  listeningDurationLastMonth,
   listeningDurationThisMonth,
   type ListeningDurations,
 } from './listeningDuration'
@@ -83,10 +88,15 @@ function countWithDuration(count: number, duration: number): string {
 
 export function albumRowLabel(album: Album, now: Date): string {
   const durationThisMonth = listeningDurationThisMonth(album, now)
+  const durationLastMonth = listeningDurationLastMonth(album, now)
   const durationInTotal = listeningDurationInTotal(album)
-  if (durationThisMonth === null || durationInTotal === null)
-    return `${albumName(album)}. Diesen Monat ${listeningsThisMonth(album, now)} Mal, insgesamt ${listeningsInTotal(album)} Mal gehört.`
-  return `${albumName(album)}. Diesen Monat ${countWithDuration(listeningsThisMonth(album, now), durationThisMonth)}. Insgesamt ${countWithDuration(listeningsInTotal(album), durationInTotal)}.`
+  if (
+    durationThisMonth === null ||
+    durationLastMonth === null ||
+    durationInTotal === null
+  )
+    return `${albumName(album)}. Diesen Monat ${listeningsThisMonth(album, now)} Mal, letzten Monat ${listeningsLastMonth(album, now)} Mal, insgesamt ${listeningsInTotal(album)} Mal gehört.`
+  return `${albumName(album)}. Diesen Monat ${countWithDuration(listeningsThisMonth(album, now), durationThisMonth)}. Letzten Monat ${countWithDuration(listeningsLastMonth(album, now), durationLastMonth)}. Insgesamt ${countWithDuration(listeningsInTotal(album), durationInTotal)}.`
 }
 
 export function listeningDurationsLabel(durations: ListeningDurations): string {

@@ -34,6 +34,17 @@ export function listeningsThisMonth(album: Album, now: Date): number {
     .length
 }
 
+function monthBefore(now: Date): Date {
+  return new Date(now.getFullYear(), now.getMonth() - 1, 1)
+}
+
+export function listeningsLastMonth(album: Album, now: Date): number {
+  const lastMonth = monthBefore(now)
+  return album.listenings.filter((listening) =>
+    isInMonthOf(listening, lastMonth),
+  ).length
+}
+
 export function listeningsInTotal(album: Album): number {
   return album.listenings.length
 }

@@ -3,6 +3,7 @@ import type { Album } from './album'
 import { listeningAt } from './listening'
 import {
   listeningDurationInTotal,
+  listeningDurationLastMonth,
   listeningDurationsOfAll,
   listeningDurationThisMonth,
 } from './listeningDuration'
@@ -35,6 +36,12 @@ describe('listening duration of an album', () => {
     ).toBe(7659)
   })
 
+  it('multiplies the listenings last month with the playing time', () => {
+    expect(
+      listeningDurationLastMonth(kindOfBlue(2553, listenedFourTimes), now),
+    ).toBe(2553)
+  })
+
   it('multiplies all listenings with the playing time', () => {
     expect(listeningDurationInTotal(kindOfBlue(2553, listenedFourTimes))).toBe(
       10212,
@@ -45,6 +52,7 @@ describe('listening duration of an album', () => {
     const album = kindOfBlue(null, listenedFourTimes)
 
     expect(listeningDurationThisMonth(album, now)).toBeNull()
+    expect(listeningDurationLastMonth(album, now)).toBeNull()
     expect(listeningDurationInTotal(album)).toBeNull()
   })
 
@@ -52,6 +60,7 @@ describe('listening duration of an album', () => {
     const album = kindOfBlue(2553, [])
 
     expect(listeningDurationThisMonth(album, now)).toBe(0)
+    expect(listeningDurationLastMonth(album, now)).toBe(0)
     expect(listeningDurationInTotal(album)).toBe(0)
   })
 })

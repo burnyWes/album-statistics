@@ -6,10 +6,12 @@ import {
   lastListening,
   listeningMonthsNewestFirst,
   listeningsInTotal,
+  listeningsLastMonth,
   listeningsThisMonth,
 } from '../domain/listening'
 import {
   listeningDurationInTotal,
+  listeningDurationLastMonth,
   listeningDurationThisMonth,
 } from '../domain/listeningDuration'
 import { SpeakerIcon } from './SpeakerIcon'
@@ -18,6 +20,7 @@ import { CalendarIcon } from './CalendarIcon'
 import { Duration } from './Duration'
 import { EditIcon } from './EditIcon'
 import { ExternalLinkIcon } from './ExternalLinkIcon'
+import { LastMonthIcon } from './LastMonthIcon'
 import { ListeningCount } from './ListeningCount'
 import { ListeningMonthSection } from './ListeningMonthSection'
 import { ListeningTime } from './ListeningTime'
@@ -77,6 +80,14 @@ export function AlbumDetailPage({
           <ListeningCount
             count={listeningsThisMonth(album, now)}
             duration={listeningDurationThisMonth(album, now)}
+          />
+        </p>
+        <p>
+          <LastMonthIcon />
+          Letzten Monat{' '}
+          <ListeningCount
+            count={listeningsLastMonth(album, now)}
+            duration={listeningDurationLastMonth(album, now)}
           />
         </p>
         <p>

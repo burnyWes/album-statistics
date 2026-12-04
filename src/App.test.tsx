@@ -371,7 +371,7 @@ describe('App', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByRole('button', {
-        name: 'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, insgesamt 1 Mal gehört.',
+        name: 'Kind of Blue, Miles Davis. Diesen Monat 1 Mal, letzten Monat 0 Mal, insgesamt 1 Mal gehört.',
       }),
     ).toBeInTheDocument()
   })

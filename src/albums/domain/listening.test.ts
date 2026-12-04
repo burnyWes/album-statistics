@@ -6,6 +6,7 @@ import {
   listeningAt,
   listeningMonthsNewestFirst,
   listeningsInTotal,
+  listeningsLastMonth,
   listeningsNewestFirst,
   listeningsThisMonth,
   withListening,
@@ -40,6 +41,32 @@ describe('listening', () => {
     )
 
     expect(listeningsThisMonth(album, now)).toBe(2)
+  })
+
+  it('counts listenings of the previous calendar month', () => {
+    const album = albumListenedAt(
+      new Date(2026, 9, 1, 0, 0),
+      new Date(2026, 9, 31, 23, 59),
+      new Date(2026, 10, 1, 0, 0),
+      new Date(2026, 8, 30, 23, 59),
+      new Date(2025, 9, 15),
+    )
+
+    expect(listeningsLastMonth(album, now)).toBe(2)
+  })
+
+  it('counts december of the previous year as last month in january', () => {
+    const album = albumListenedAt(
+      new Date(2026, 11, 31, 23, 59),
+      new Date(2025, 11, 15),
+      new Date(2027, 0, 1),
+    )
+
+    expect(listeningsLastMonth(album, new Date(2027, 0, 10))).toBe(1)
+  })
+
+  it('counts no listenings last month without listenings', () => {
+    expect(listeningsLastMonth(albumListenedAt(), now)).toBe(0)
   })
 
   it('counts all listenings in total', () => {

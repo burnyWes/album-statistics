@@ -1,5 +1,9 @@
 import type { Album } from './album'
-import { listeningsInTotal, listeningsThisMonth } from './listening'
+import {
+  listeningsInTotal,
+  listeningsLastMonth,
+  listeningsThisMonth,
+} from './listening'
 
 function timesPlayingTime(album: Album, listenings: number): number | null {
   return album.playingTime === null ? null : listenings * album.playingTime
@@ -10,6 +14,13 @@ export function listeningDurationThisMonth(
   now: Date,
 ): number | null {
   return timesPlayingTime(album, listeningsThisMonth(album, now))
+}
+
+export function listeningDurationLastMonth(
+  album: Album,
+  now: Date,
+): number | null {
+  return timesPlayingTime(album, listeningsLastMonth(album, now))
 }
 
 export function listeningDurationInTotal(album: Album): number | null {

@@ -171,20 +171,20 @@ function kindOfBlueListenedSince(
 }
 
 describe('listening texts', () => {
-  it('labels the row with both counts', () => {
+  it('labels the row with the counts of this month, last month and in total', () => {
     expect(albumRowLabel(kindOfBlueListenedSince(3, 11), now)).toBe(
-      'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, insgesamt 14 Mal gehört.',
+      'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, letzten Monat 11 Mal, insgesamt 14 Mal gehört.',
     )
   })
 
-  it('labels the row with both counts and listening durations', () => {
+  it('labels the row with the counts and listening durations', () => {
     expect(
       albumRowLabel(
         { ...kindOfBlueListenedSince(3, 11), playingTime: 2553 },
         now,
       ),
     ).toBe(
-      'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, 2 Stunden, 7 Minuten, 39 Sekunden. Insgesamt 14 Mal, 9 Stunden, 55 Minuten, 42 Sekunden.',
+      'Kind of Blue, Miles Davis. Diesen Monat 3 Mal, 2 Stunden, 7 Minuten, 39 Sekunden. Letzten Monat 11 Mal, 7 Stunden, 48 Minuten, 3 Sekunden. Insgesamt 14 Mal, 9 Stunden, 55 Minuten, 42 Sekunden.',
     )
   })
 
@@ -192,7 +192,7 @@ describe('listening texts', () => {
     expect(
       albumRowLabel({ ...kindOfBlueListened(0), playingTime: 2553 }, now),
     ).toBe(
-      'Kind of Blue, Miles Davis. Diesen Monat 0 Mal, 0 Sekunden. Insgesamt 0 Mal, 0 Sekunden.',
+      'Kind of Blue, Miles Davis. Diesen Monat 0 Mal, 0 Sekunden. Letzten Monat 0 Mal, 0 Sekunden. Insgesamt 0 Mal, 0 Sekunden.',
     )
   })
 
