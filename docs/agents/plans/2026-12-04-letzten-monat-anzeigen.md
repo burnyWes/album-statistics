@@ -362,7 +362,7 @@ zwischen Monat und gesamt.
 
 **Manuelle Verifikation**:
 
-- [ ] Auf dem Handy steht die Summenzeile mit drei Werten unter „Alben, N“. TalkBack
+- [x] Auf dem Handy steht die Summenzeile mit drei Werten unter „Alben, N“. TalkBack
   liest sie als „Hördauer diesen Monat …, letzten Monat …, insgesamt …“ vor.
 
 ## Notizen zur Umsetzung
